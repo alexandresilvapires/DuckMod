@@ -40,6 +40,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.FollowParentGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.Goal.Flag;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.PanicGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
@@ -59,6 +60,9 @@ import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
+
+import alexduckmod.duckmod.Duck.DuckBreedGoal;
+import alexduckmod.duckmod.Duck.ParkGoal;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -259,7 +263,7 @@ public class Duck extends Animal {
             }
         }
 
-        this.flapSpeed = Mth.clamp(this.flapSpeed, 0.0F, 1.0F);
+        this.flapSpeed = Math.clamp(this.flapSpeed, 0.0F, 1.0F);
 
         Vec3 vec3 = this.getDeltaMovement();
         if (!this.onGround() && vec3.y < 0.0 && !isInShallowWater()) {
@@ -353,7 +357,11 @@ public class Duck extends Animal {
     }
 
     protected void playStepSound(BlockPos pos, BlockState state) {
-        this.playSound(SoundEvents.CHICKEN_STEP.value(), 0.15F, 1.0F);
+        // this.playSound(SoundEvents.CHICKEN_STEP.value(), 0.15F, 1.0F);
+        SoundEvent step = BuiltInRegistries.SOUND_EVENT.getValue(Identifier.withDefaultNamespace("entity.chicken.step"));
+        if (step != null) {
+            this.playSound(step, 0.15F, 1.0F);
+        }
     }
 
     @Override
